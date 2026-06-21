@@ -1,2 +1,21 @@
+
 node_modules/
+frontend/node_modules/
+
+# Ambiente
 .env
+frontend/.env
+
+# Logs
+npm-debug.log*
+*.log
+
+# Build
+frontend/dist/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Jest
+coverage/

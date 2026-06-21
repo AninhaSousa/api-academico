@@ -1,6 +1,5 @@
 const { User } = require('../models/User');
 
-// Nunca retornar senha em produção
 const safeUser = (u) => ({ id: u.id, nome: u.nome, email: u.email });
 
 const getAll  = async (req, res) => {

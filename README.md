@@ -107,3 +107,52 @@ docker compose run --rm api npx jest --runInBand --forceExit
 - **A03 – Injection**: Mongoose e Sequelize usam queries parametrizadas, eliminando risco de injection.
 - **A05 – Security Misconfiguration**: Helmet configura headers seguros; payload limitado a 10kb.
 - **A07 – Identification and Authentication Failures**: rate limiting restrito nas rotas de auth.
+
+
+### ### ## ### ### ## ### ### ## ### ### ##
+
+Frontend
+
+O frontend foi desenvolvido em React com Tailwind CSS e roda em container Docker servido pelo Nginx.
+
+Portas
+
+ServiçoPortaAcesso
+
+
+Frontend
+8080
+http://localhost:8080
+
+Backend (API)
+3001
+http://localhost:3001
+
+Swagger
+3001
+http://localhost:3001/api/docs
+
+
+Como o frontend acessa a API:
+
+O frontend usa a variável de ambiente VITE_API_URL para saber onde está o backend. Em produção via Docker, o Nginx faz proxy reverso de /api para o container api na porta 3000 internamente pela rede app-net, sem expor o backend diretamente ao frontend.
+
+Como subir a aplicação completa
+Pré-requisito: ter Docker e Docker Compose instalados.
+
+# 1. Clone o repositório
+git clone https://github.com/seu-usuario/minha-api.git
+cd minha-api
+
+# 2. Configure o ambiente do backend
+cp .env.example .env
+# Edite o .env com suas credenciais
+
+# 3. Configure o ambiente do frontend
+cp frontend/.env.example frontend/.env
+
+# 4. Suba todos os containers
+docker compose up --build
+Acesse http://localhost:8080 no navegador. Crie uma conta em Cadastrar, faça login e utilize o sistema completo.
+Para parar:
+bashdocker compose down

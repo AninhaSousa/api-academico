@@ -12,6 +12,15 @@ services:
     networks:
       - app-net
 
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    networks:
+      - app-net
+
   mongo:
     image: mongo:7
     restart: unless-stopped
